@@ -1,0 +1,100 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: portfolio
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: experience.portfolio.crd
+spec:
+  group: portfolio.crd
+  scope: Namespaced
+  names:
+    kind: Experience
+    plural: experience
+    singular: experience
+    shortNames: [exp]
+    categories: [all]
+  versions:
+    - name: v1
+      served: true
+      storage: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              required: [role]
+              properties:
+                role: {type: string}
+                since: {type: string, format: date-time}
+      additionalPrinterColumns:
+        - {name: Role, type: string, jsonPath: .spec.role}
+        - {name: Age, type: date, jsonPath: .spec.since}
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: skills.portfolio.crd
+spec:
+  group: portfolio.crd
+  scope: Namespaced
+  names:
+    kind: Skill
+    plural: skills
+    singular: skill
+    categories: [all]
+  versions:
+    - name: v1
+      served: true
+      storage: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              required: [tools]
+              properties:
+                tools: {type: string}
+      additionalPrinterColumns:
+        - {name: Tools, type: string, jsonPath: .spec.tools}
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: clusters.portfolio.crd
+spec:
+  group: portfolio.crd
+  scope: Cluster
+  names:
+    kind: Cluster
+    plural: clusters
+    singular: cluster
+  versions:
+    - name: v1
+      served: true
+      storage: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              required: [distribution, nodes]
+              properties:
+                distribution: {type: string}
+                nodes: {type: integer}
+                kubelet: {type: string}
+                cni: {type: string}
+                gitops: {type: string}
+                description: {type: string}
+      additionalPrinterColumns:
+        - {name: Distribution, type: string, jsonPath: .spec.distribution}
+        - {name: Nodes, type: integer, jsonPath: .spec.nodes}
+        - {name: Kubelet, type: string, jsonPath: .spec.kubelet, priority: 1}
+        - {name: CNI, type: string, jsonPath: .spec.cni, priority: 1}
+        - {name: GitOps, type: string, jsonPath: .spec.gitops, priority: 1}
+        - {name: Description, type: string, jsonPath: .spec.description}

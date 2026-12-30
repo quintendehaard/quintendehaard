@@ -1,0 +1,47 @@
+apiVersion: portfolio.crd/v1
+kind: Cluster
+metadata:
+  name: novio
+spec:
+  distribution: talos
+  nodes: 6
+  kubelet: v1.37.0
+  cni: cilium
+  gitops: flux
+  description: Bare metal production cluster, following GitOps and security best practices, using Flux for GitOps.
+---
+apiVersion: portfolio.crd/v1
+kind: Cluster
+metadata:
+  name: mugen
+spec:
+  distribution: talos
+  nodes: 4
+  kubelet: v1.37.0
+  cni: cilium
+  gitops: flux
+  description: Development cluster for novio, running in Podman on a VM, using Flux for GitOps.
+---
+apiVersion: portfolio.crd/v1
+kind: Cluster
+metadata:
+  name: peri
+spec:
+  distribution: k3s
+  nodes: 1
+  kubelet: v1.38.0
+  cni: calico
+  gitops: argocd
+  description: Sandbox cluster, running on a VM, using Argo CD for GitOps.
+---
+apiVersion: portfolio.crd/v1
+kind: Cluster
+metadata:
+  name: k8s
+spec:
+  distribution: kubeadm
+  nodes: 3
+  kubelet: v1.35.0
+  cni: cilium
+  gitops: argocd
+  description: Kubeadm cluster, running on VMs, used for debugging purposes and keeping manual skills, like kubeadm, kubelet and etcd, up to date.

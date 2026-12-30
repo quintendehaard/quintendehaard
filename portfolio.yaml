@@ -1,0 +1,82 @@
+apiVersion: portfolio.crd/v1
+kind: Experience
+metadata:
+  name: eurofiber-cloud-infra
+  namespace: portfolio
+spec:
+  role: Cloud Engineer
+  since: "2024-09-01T00:00:00Z"
+---
+apiVersion: portfolio.crd/v1
+kind: Experience
+metadata:
+  name: teqcloud
+  namespace: portfolio
+spec:
+  role: Founder
+  since: "2026-01-20T00:00:00Z"
+---
+apiVersion: portfolio.crd/v1
+kind: Experience
+metadata:
+  name: hogeschool-utrecht
+  namespace: portfolio
+spec:
+  role: Student Cybersecurity & Cloud
+  since: "2025-09-01T00:00:00Z"
+---
+apiVersion: portfolio.crd/v1
+kind: Skill
+metadata:
+  name: kubernetes
+  namespace: portfolio
+spec:
+  tools: Talos, k3s, kubeadm
+---
+apiVersion: portfolio.crd/v1
+kind: Skill
+metadata:
+  name: gitops
+  namespace: portfolio
+spec:
+  tools: Flux, Argo CD
+---
+apiVersion: portfolio.crd/v1
+kind: Skill
+metadata:
+  name: networking
+  namespace: portfolio
+spec:
+  tools: Cisco IOS, OPNsense, Cilium, Traefik
+---
+apiVersion: portfolio.crd/v1
+kind: Skill
+metadata:
+  name: linux
+  namespace: portfolio
+spec:
+  tools: Fedora, Debian
+---
+apiVersion: portfolio.crd/v1
+kind: Skill
+metadata:
+  name: automation
+  namespace: portfolio
+spec:
+  tools: Ansible, Bash, Python
+---
+apiVersion: portfolio.crd/v1
+kind: Skill
+metadata:
+  name: virtualization
+  namespace: portfolio
+spec:
+  tools: Proxmox, VMware vSphere
+---
+apiVersion: portfolio.crd/v1
+kind: Skill
+metadata:
+  name: storage
+  namespace: portfolio
+spec:
+  tools: TrueNAS, ZFS
